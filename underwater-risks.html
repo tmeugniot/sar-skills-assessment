@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A VC SAR diving study reference with underwater risks, mitigations, and manual citations.">
+  <title>Underwater Risks and Mitigations | VC SAR Diving</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color: #183047;
+      background: #eef3f7;
+      line-height: 1.55;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    a { color: #075a83; text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid #167c88; outline-offset: 3px; }
+    .wrap { width: min(100% - 2rem, 1000px); margin-inline: auto; }
+    .masthead { padding: 1.5rem 0 2.25rem; background: #102c45; color: white; }
+    .masthead a { color: #bdeff0; }
+    .masthead p { margin: .85rem 0 0; color: #dfecf2; }
+    h1 { margin: .8rem 0 0; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.12; }
+    h2 { margin: 0 0 .3rem; font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.25; }
+    h3 { margin: 0 0 .3rem; font-size: 1rem; line-height: 1.4; }
+    main { padding-block: 1.25rem 2.5rem; }
+    .panel { padding: clamp(1rem, 3vw, 1.65rem); border: 1px solid #d9e4ec; border-radius: 12px; background: white; }
+    .review { margin-bottom: 1.25rem; }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 1rem; }
+    .review-item { background: #edf6f5; padding: .95rem; border-top: 3px solid #14766f; border-radius: 6px; }
+    .review-item p, .row p { margin: 0; }
+    .review-item h3 { color: #09574f; }
+    .tools { display: grid; gap: .85rem; margin-bottom: 1.25rem; }
+    .search label { display: block; font-weight: 700; }
+    .search-action { display: flex; gap: .6rem; margin-top: .35rem; }
+    input, button { font: inherit; border-radius: 6px; padding: .55rem .7rem; }
+    input { border: 1px solid #8199ac; min-width: 0; width: 100%; color: inherit; }
+    button { border: 1px solid #abc3d1; color: #16364d; background: #edf4f8; cursor: pointer; }
+    #result-count { margin: .4rem 0 0; color: #435d71; font-size: .88rem; }
+    .jump { display: flex; gap: .5rem 1.1rem; flex-wrap: wrap; }
+    .topic { margin-bottom: 1.25rem; scroll-margin-top: 1rem; }
+    .topic > p { margin: .25rem 0 1rem; color: #435d71; }
+    .row { display: grid; grid-template-columns: minmax(9rem, 1fr) 2.6fr; gap: 1rem; padding: .9rem .7rem; border-top: 1px solid #d9e4ec; }
+    .row:nth-of-type(odd) { background: #f4f8fb; }
+    .row p + .citation { margin-top: .35rem; }
+    .citation { font-size: .85rem; color: #435d71; }
+    .sources p { margin: .6rem 0 0; }
+    @media (max-width: 680px) {
+      .review-grid { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr; gap: .2rem; }
+      .row h3 { margin-bottom: .1rem; }
+    }
+    @media print {
+      @page { margin: .55in; }
+      :root, .masthead { background: white; color: black; }
+      .masthead { padding: 0; }
+      .masthead p { color: black; }
+      .wrap { width: 100%; }
+      .tools, .masthead a, .back-top { display: none; }
+      .panel { border: none; padding: 0; }
+      .row, .review-item { break-inside: avoid; }
+      h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="masthead">
+    <div class="wrap">
+      <a href="./">← Skills Confidence Matrix</a>
+      <h1>Underwater Risks and Mitigations</h1>
+      <p>VC SAR diving study reference · 61 risks with mitigations and source citations</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="review panel" aria-labelledby="quick-review">
+      <h2 id="quick-review">Quick review</h2>
+      <div class="review-grid">
+        <article class="review-item"><h3>Go / No-go</h3><p>Can we name the hazards, verify their controls, and recover a disabled diver without exposing a second diver to the same hazard? If a critical control cannot be verified, hold the dive and notify the divemaster.</p></article>
+        <article class="review-item"><h3>When To Stop</h3><p>Call the dive for breached limits, reaching the planned gas limit, lost contact without the briefed fallback, failing essential gear, loss of depth control, concerning symptoms, or a new uncontrolled hazard. Signal topside or your buddy and follow the practiced exit or rescue plan.</p></article>
+        <article class="review-item"><h3>After A Serious Incident</h3><p>Activate EMS and the team emergency plan. Use emergency oxygen and CPR/AED as trained and indicated. With suspected decompression illness, record the dive profile and symptom times and obtain dive-medical guidance even if symptoms improve. Keep the diver out of the water.</p></article>
+      </div>
+    </section>
+    <div class="tools panel">
+      <div class="search" hidden>
+        <label for="risk-search">Search risks and mitigations</label>
+        <div class="search-action">
+          <input id="risk-search" type="search" placeholder="Try entanglement, Delta P, or oxygen">
+          <button id="clear-search" type="button">Clear</button>
+        </div>
+        <p id="result-count" role="status"></p>
+      </div>
+      <nav class="jump" aria-label="Jump to a topic">
+        <a href="#before-every-dive">Before every dive</a>
+        <a href="#water-terrain-and-site-hazards">Water, terrain and site hazards</a>
+        <a href="#entrapment-equipment-and-recovery">Entrapment, equipment and recovery</a>
+        <a href="#breathing-gas">Breathing gas</a>
+        <a href="#pressure-injuries-and-decompression">Pressure injuries and decompression</a>
+        <a href="#health-temperature-and-exposure">Health, temperature and exposure</a>
+        <a href="#site-isolation-and-specialized-operations">Site isolation and specialized operations</a>
+      </nav>
+    </div>
+    <p id="no-results" hidden>No matching risks. Try a different search term.</p>
+    <section class="topic panel" id="before-every-dive" aria-labelledby="before-every-dive-title">
+      <h2 id="before-every-dive-title">Before every dive</h2>
+      <article class="row">
+        <h3>Unassessed or changing conditions</h3>
+        <div><p>Survey depth, visibility, bottom, traffic, water movement, temperature, overheads, pollution and machinery. Brief primary and alternate exits. Reassess if the site, task or conditions change.</p><p class="citation">VC pp. 62–67, 145–151 · Navy §§6-2, 6-5 and App. 2C</p></div>
+      </article>
+      <article class="row">
+        <h3>Unclear roles or weak rescue coverage</h3>
+        <div><p>Confirm the divemaster, tender and ready standby diver before entry. Set check-ins, recall and lost-diver actions. Confirm emergency oxygen, EMS access, evacuation route and the receiving medical plan.</p><p class="citation">VC pp. 145–150, 168–171 · Navy §§6-5, 7-8.8</p></div>
+      </article>
+      <article class="row">
+        <h3>Task loading, panic and fixation</h3>
+        <div><p>Brief one priority at a time. Practice skills before combining them. If breathing, buoyancy, gas monitoring or communications begin to slip, stop the task, signal and abort if control cannot be restored.</p><p class="citation">VC pp. 154–155, 173–181 · Navy §6-5, App. 2C</p></div>
+      </article>
+      <article class="row">
+        <h3>Fatigue, illness, impairment and stress</h3>
+        <div><p>Stand down if sick, exhausted, impaired or uneasy about the assignment. Review medication effects with a clinician familiar with diving. Rotate divers and tenders. Allow any diver to call off their dive.</p><p class="citation">VC pp. 107–109, 172–182 · Navy §§3-12.9, 6-5</p></div>
+      </article>
+      <article class="row">
+        <h3>Urgency and rescuer exposure</h3>
+        <div><p>Reassess the benefit and risk as a rescue progresses. Use witness information, sonar or a remotely operated vehicle when they can narrow the search or avoid diver exposure. Keep standby and recovery capability available.</p><p class="citation">VC pp. 62–67, 114–119, 145–149 · Navy §§6-2.1–6-2.2</p></div>
+      </article>
+    </section>
+    <section class="topic panel" id="water-terrain-and-site-hazards" aria-labelledby="water-terrain-and-site-hazards-title">
+      <h2 id="water-terrain-and-site-hazards-title">Water, terrain and site hazards</h2>
+      <p>The location and conditions can change which dive method, if any, is safe.</p>
+      <article class="row">
+        <h3>Tides, currents and drift</h3>
+        <div><p>Check tides, local flow, expected changes and recovery options. Set site-specific limits and a recall point. Plan the exit and standby recovery before committing to the search.</p><p class="citation">VC pp. 62–67, 85–86 · Navy App. 2C-1(7)</p></div>
+      </article>
+      <article class="row">
+        <h3>Swiftwater, strainers and hydraulics</h3>
+        <div><p>Treat flowing water, debris that passes water but traps a person, and recirculating hydraulics as specialist hazards. Coordinate with swiftwater resources and select a method that keeps divers clear of unmanaged flow.</p><p class="citation">VC ch. 22 · Navy App. 2C-1(7)</p></div>
+      </article>
+      <article class="row">
+        <h3>Differential pressure (Delta P)</h3>
+        <div><p>Intakes, drains, gates, culverts, dams and openings between unequal water levels can pin a diver. Keep clear until qualified personnel verify isolation and control of the pressure difference. Include an exclusion area for the diver and tether.</p><p class="citation">VC pp. 124–126 · Navy App. 2C-2(1) · ADCI</p></div>
+      </article>
+      <article class="row">
+        <h3>Surf, surge, rips and rocky exits</h3>
+        <div><p>Scout the sets, surge, rocks and rip channels. Brief alternate exits and surface recovery. Hold when the team cannot reliably enter or retrieve a diver.</p><p class="citation">VC pp. 230–234 · Navy App. 2C-1(2,7)</p></div>
+      </article>
+      <article class="row">
+        <h3>Weather, sea state and surface visibility</h3>
+        <div><p>Monitor wind, lightning, waves, fog and platform motion. Keep lookout and reliable diver recovery. Recall or suspend when weather, traffic detection or recovery degrades beyond the plan.</p><p class="citation">VC pp. 62–67, 145–150 · Navy App. 2C-1(1–3)</p></div>
+      </article>
+      <article class="row">
+        <h3>Darkness, turbidity and silt-out</h3>
+        <div><p>Trim and fin to minimize silt. Establish the approved line/contact method and test lights. VC specifies a primary and backup light for night, overhead and dark water, and personal illumination at night.</p><p class="citation">VC pp. 145–147, 161–164, 223–229 · Navy App. 2C-1(4,6)</p></div>
+      </article>
+      <article class="row">
+        <h3>Bottom terrain, mud and unstable footing</h3>
+        <div><p>Survey drop-offs, soft mud, vegetation, rubble and sharp debris. Control trim and depth, protect exposed skin, and keep a reliable return route. Avoid unsupported contact and blind reaches into debris.</p><p class="citation">VC pp. 62–67, 164–167, 209–211 · Navy App. 2C-1(5–6)</p></div>
+      </article>
+      <article class="row">
+        <h3>Disorientation and compass interference</h3>
+        <div><p>Brief a bearing, line or other reliable return reference. Expect distortion near metal, wrecks or vehicles. Maintain line/tender contact as planned and stop if the exit reference is lost.</p><p class="citation">VC pp. 68–72, 223–229 · Navy §7-8.8, App. 2C-1(4,6)</p></div>
+      </article>
+      <article class="row">
+        <h3>Water contamination and infection</h3>
+        <div><p>Identify hazards such as sewage, fuel, chemicals and bodily fluids. Use exposure-appropriate equipment and medical input, a decontamination plan and post-dive monitoring. Defer when adequate protection is unavailable.</p><p class="citation">VC pp. 9–10, 163, 216–219 · Navy App. 2C-1(9)</p></div>
+      </article>
+      <article class="row">
+        <h3>Hazardous marine life</h3>
+        <div><p>Learn local bite, sting, puncture and venom hazards. Avoid handling or cornering wildlife, watch hand and fin placement, and brief first aid for likely species.</p><p class="citation">VC pp. 62–67 · Navy App. 2C-1(11), App. 5C</p></div>
+      </article>
+    </section>
+    <section class="topic panel" id="entrapment-equipment-and-recovery" aria-labelledby="entrapment-equipment-and-recovery-title">
+      <h2 id="entrapment-equipment-and-recovery-title">Entrapment, equipment and recovery</h2>
+      <p>Confirm the diver can leave the work area and reach a safe exit if a single piece of equipment fails.</p>
+      <article class="row">
+        <h3>Entanglement in line, kelp, nets or wire</h3>
+        <div><p>Streamline equipment, manage tether slack and avoid crossing lines or snag points. VC calls for at least two cutting instruments in its equipment check. If fouled, stop, signal and identify the obstruction before cutting. Protect the lifeline and request help early.</p><p class="citation">VC pp. 145–147, 165–171 · Navy App. 2C-2(1)</p></div>
+      </article>
+      <article class="row">
+        <h3>Overhead, confinement and collapse</h3>
+        <div><p>Wrecks, caves, vehicles, pipes, tanks and ice block direct ascent. Use authorization, specialist training, an assessed structure and exit, redundant gas and lights, and a continuous exit reference appropriate to the site. Use a remote or exterior search where feasible.</p><p class="citation">VC pp. 10, 161–164, 212–216 · Navy App. 2C-2(2)</p></div>
+      </article>
+      <article class="row">
+        <h3>Lost diver or failed communications</h3>
+        <div><p>Test communications before descent. Brief check-ins, recall and approved backup signals. If contact fails and the fallback cannot restore it, initiate the planned lost-diver or abort response promptly, with standby deployed under direction.</p><p class="citation">VC pp. 68–72, 145–147, 168–171 · Navy §§7-8.8, 8-10.9.3</p></div>
+      </article>
+      <article class="row">
+        <h3>Primary gas depletion, free-flow or blocked delivery</h3>
+        <div><p>Calculate gas for depth, work, exit and emergency needs. Verify starting pressure, valve operation and redundant gas where required. Check pressure during work, turn at the briefed reserve, and switch to the practiced backup if delivery fails.</p><p class="citation">VC pp. 99–105, 145–147 · Navy §§7-6 to 7-8, App. 2C-2(8)</p></div>
+      </article>
+      <article class="row">
+        <h3>Mask, regulator, gauge, computer or light failure</h3>
+        <div><p>Function-check and maintain equipment, then have the tender reconfirm readiness. Carry required backups, including a backup mask when using the VC full-face setup. Abort if a safety-critical capability cannot be restored under the plan.</p><p class="citation">VC pp. 46–56, 145–147 · Navy App. 2C-2(8)</p></div>
+      </article>
+      <article class="row">
+        <h3>Buoyancy loss, runaway ascent or uncontrolled descent</h3>
+        <div><p>Verify weighting and releases. Practice BCD and drysuit inflation and venting and keep a depth reference. Account for salt/fresh water and suit compression. Use lift equipment for objects and keep lifting forces off the diver.</p><p class="citation">VC pp. 101–112, 138–142 · Navy App. 2C-2(9)</p></div>
+      </article>
+      <article class="row">
+        <h3>Marker buoy, spool or tether pulls</h3>
+        <div><p>Brief who tends each line. Keep line clear of gear and limbs. Use practiced deployment and maintain independent buoyancy. Release a jammed deployment spool instead of letting the buoy pull you up.</p><p class="citation">VC pp. 36–43, 68–72, 165–171</p></div>
+      </article>
+      <article class="row">
+        <h3>Lift bags, loads, rigging and bottom suction</h3>
+        <div><p>Plan the load and rigging, use rated gear and a separate inflation supply, and clear divers and surface personnel from the lift path. Anticipate expansion, broken rigging and a sudden release from mud.</p><p class="citation">VC pp. 134–142, 183–206 · Navy §6-2.1.3, App. 2C-2(9)</p></div>
+      </article>
+      <article class="row">
+        <h3>Crush, cuts and punctures at wrecks or debris</h3>
+        <div><p>Assess movement and structural stability before approach. Stay out of pinch points around hulls, vehicle doors and suspended objects. Protect hands, head and suit as appropriate and avoid blind handling.</p><p class="citation">VC pp. 161–164, 209–216 · Navy §3-12.5, App. 2C-2(1–2)</p></div>
+      </article>
+      <article class="row">
+        <h3>Drowning or aspiration during rescue/recovery</h3>
+        <div><p>Use the team’s practiced victim or disabled-diver recovery procedure. Maintain your own gas, buoyancy and exit. A panicked victim can compromise a rescuer’s airway. Keep the standby response coordinated and have receiving personnel ready to ventilate and resuscitate as trained.</p><p class="citation">VC pp. 114–126, 168–171 · Navy §§3-5.4, 7-8.8</p></div>
+      </article>
+    </section>
+    <section class="topic panel" id="breathing-gas" aria-labelledby="breathing-gas-title">
+      <h2 id="breathing-gas-title">Breathing gas</h2>
+      <p>Depth, time, gas and work rate belong in the same plan. Use the team-approved limits for the specific dive.</p>
+      <article class="row">
+        <h3>Hypoxia or anoxia</h3>
+        <div><p>Use the correct verified gas and test delivery and backup before entry. Treat unexplained slowing, confusion or loss of responsiveness as an emergency. If gas is suspect, use a known safe backup and abort under the trained procedure.</p><p class="citation">VC pp. 257–259 · Navy §§3-5.1, 3-5.3</p></div>
+      </article>
+      <article class="row">
+        <h3>Carbon dioxide retention or overbreathing the rig</h3>
+        <div><p>Avoid skip-breathing, pace the work and account for higher breathing resistance at depth. Stop exertion and signal/abort for unexplained breathlessness, headache or confusion, especially if breathing does not settle.</p><p class="citation">VC pp. 99–105, 255–256 · Navy §§3-5.2, 3-5.7</p></div>
+      </article>
+      <article class="row">
+        <h3>Carbon monoxide or other breathing-gas contamination</h3>
+        <div><p>Use a tested breathing-gas source and protect compressor intakes from exhaust and fumes. A suspect fill warrants stopping use, emergency assessment and checking other divers on the same supply. CO itself is odorless.</p><p class="citation">VC pp. 257–258 · Navy §§3-5.8, 4-3</p></div>
+      </article>
+      <article class="row">
+        <h3>Wrong gas, wrong mix or wrong depth</h3>
+        <div><p>Analyze and label gas as required, verify the cylinder and computer setting, and brief maximum operating depth (MOD), exposure and any authorized gas switch. Follow the team’s gas and depth approvals.</p><p class="citation">VC pp. 152–160 · Navy §§3-9.2, 4-3</p></div>
+      </article>
+      <article class="row">
+        <h3>CNS oxygen toxicity</h3>
+        <div><p>Stay within the approved oxygen partial pressure, MOD and exposure limits. Heavy work and CO₂ retention increase risk. A seizure can occur with little warning. Brief the mode-specific rescue response before exposure.</p><p class="citation">VC pp. 156–160, 259 · Navy §3-9.2.2</p></div>
+      </article>
+      <article class="row">
+        <h3>Pulmonary oxygen toxicity</h3>
+        <div><p>Track cumulative oxygen exposure on repeated or prolonged high-oxygen dives. Follow the applicable exposure schedule and report persistent cough, chest irritation or breathing difficulty.</p><p class="citation">VC pp. 157–158 · Navy §3-9.2.1</p></div>
+      </article>
+      <article class="row">
+        <h3>Nitrogen narcosis</h3>
+        <div><p>Limit depth and task complexity. Watch for poor judgment, fixation or unusual behavior. Signal, stop work and move shallower in a controlled manner if the planned exit permits.</p><p class="citation">VC pp. 152–155, 254 · Navy §3-9.1</p></div>
+      </article>
+      <article class="row">
+        <h3>Cold-water regulator icing</h3>
+        <div><p>Use a cold-water-rated, serviced regulator and practice the approved free-flow and backup-gas procedures. Avoid heavy demands on the breathing regulator such as inflating a lift bag. Abort on a free-flow.</p><p class="citation">VC pp. 141–142 · Navy App. 2C-1(8), 2C-2(8)</p></div>
+      </article>
+      <article class="row">
+        <h3>High gas use from effort, drag or depth</h3>
+        <div><p>Set workload and gas limits using realistic consumption. Streamline gear, avoid fighting flow, and check pressure more often when working hard or deep. End the task early when consumption exceeds the plan.</p><p class="citation">VC pp. 98–107, 152–155 · Navy §§3-5.7, 7-8</p></div>
+      </article>
+    </section>
+    <section class="topic panel" id="pressure-injuries-and-decompression" aria-labelledby="pressure-injuries-and-decompression-title">
+      <h2 id="pressure-injuries-and-decompression-title">Pressure injuries and decompression</h2>
+      <p>Control depth changes, track the actual dive profile and recognize the symptoms that need prompt medical care.</p>
+      <article class="row">
+        <h3>Ear and sinus squeeze, inner-ear injury and reverse block</h3>
+        <div><p>Equalize gently, early and often. Avoid diving congested and never force equalization. Stop the depth change if blocked and abort if unresolved. Hearing loss or persistent vertigo requires prompt medical assessment.</p><p class="citation">VC pp. 252–255 · Navy §§3-6.2–3-6.3, 3-6.5, 3-6.8, 3-7</p></div>
+      </article>
+      <article class="row">
+        <h3>Mask, suit and dental squeeze</h3>
+        <div><p>Add gas to the mask and drysuit as trained. Avoid sealing the ear canal with ordinary earplugs or a tight hood. Stop descent for unexplained pain. Address recurrent dental pain with a dentist.</p><p class="citation">VC pp. 252–254 · Navy §§3-6.4–3-6.7</p></div>
+      </article>
+      <article class="row">
+        <h3>Lung overexpansion, AGE and air leaks</h3>
+        <div><p>Breathe continuously on scuba and control ascent, especially near the surface. Air leaks can cause arterial gas embolism (AGE), pneumothorax or mediastinal/subcutaneous emphysema. Sudden neurologic symptoms or breathing trouble after ascent call for EMS and oxygen as trained.</p><p class="citation">VC pp. 255–257 · Navy §3-8</p></div>
+      </article>
+      <article class="row">
+        <h3>Decompression sickness (DCS)</h3>
+        <div><p>Plan depth, bottom time, repeats, intervals, ascent and any applicable stops. Track the actual profile and follow the team’s post-dive altitude limits. Unusual pain, rash, weakness, numbness or breathing trouble after diving needs prompt assessment.</p><p class="citation">VC pp. 152–153, 238–248, 256–258 · Navy §3-9.3, Chs. 9 and 17</p></div>
+      </article>
+      <article class="row">
+        <h3>Missed stop or rapid ascent</h3>
+        <div><p>Report the actual profile promptly, stop further diving and follow the approved omitted-decompression or emergency plan. Activate EMS and give oxygen as trained for suspected decompression illness.</p><p class="citation">VC pp. 152–153, 256–258 · Navy Chs. 9 and 17 · DAN</p></div>
+      </article>
+      <article class="row">
+        <h3>Vertigo and disorientation from ear pressure or cold</h3>
+        <div><p>Stop the depth change, signal, and hold a stable reference if available. Avoid forcing equalization. Persistent vertigo, new hearing loss or severe symptoms require urgent assessment, since pressure injury and DCS can look similar.</p><p class="citation">VC pp. 254–255 · Navy §§3-6.8, 3-7.1, 3-10.3.1</p></div>
+      </article>
+      <article class="row">
+        <h3>Gastrointestinal distention on ascent</h3>
+        <div><p>Avoid swallowing air and known gas-producing foods before a dive. Slow or pause a controlled ascent if symptoms develop, and seek medical assessment for severe or persistent pain.</p><p class="citation">VC p. 253 · Navy §3-7.3</p></div>
+      </article>
+      <article class="row">
+        <h3>Altitude and post-dive ascent over land or by air</h3>
+        <div><p>Use the approved altitude-capable method for the site. Check the elevation of the road or flight after the dive, including evacuation routes. Account for altitude illness and reduced exercise capacity at high sites.</p><p class="citation">VC pp. 238–248 · Navy App. 2C-1(10), §9-13</p></div>
+      </article>
+    </section>
+    <section class="topic panel" id="health-temperature-and-exposure" aria-labelledby="health-temperature-and-exposure-title">
+      <h2 id="health-temperature-and-exposure-title">Health, temperature and exposure</h2>
+      <p>A diver can be in trouble even with adequate gas, good visibility and a normal-looking dive profile.</p>
+      <article class="row">
+        <h3>Cold shock, hypothermia and lost dexterity</h3>
+        <div><p>Match suit and insulation to temperature, work and exposure time. Plan warm recovery and rotation. Abort for uncontrolled breathing, loss of hand function, persistent shivering or impaired thinking.</p><p class="citation">VC pp. 105, 146, 256 · Navy §§3-10.2–3, App. 2C-1(8)</p></div>
+      </article>
+      <article class="row">
+        <h3>Heat stress and dehydration</h3>
+        <div><p>Stage gear to limit overheating before entry, provide shade and breaks, hydrate normally, and rotate personnel. Watch for heat illness in suited divers and standby personnel.</p><p class="citation">VC pp. 107–109, 171 · Navy §§3-10.4, 3-12.1</p></div>
+      </article>
+      <article class="row">
+        <h3>Immersion pulmonary edema (IPE)</h3>
+        <div><p>Sudden shortness of breath, persistent cough or frothy sputum at depth can indicate IPE. Abort safely, get out of the water, give surface oxygen as trained and obtain emergency care. Seek dive-medical clearance before return.</p><p class="citation">Navy §3-12.2 · CDC / DAN</p></div>
+      </article>
+      <article class="row">
+        <h3>Breath-hold blackout and lung squeeze</h3>
+        <div><p>Avoid hyperventilation and solo breath-hold work. Reserve breath-hold diving for trained, actively supervised operations with appropriate limits. Keep breathing on compressed-gas ascents.</p><p class="citation">VC pp. 255–256 · Navy §§3-5.5, 3-6.6</p></div>
+      </article>
+      <article class="row">
+        <h3>Exercise intolerance, cardiac illness or fainting</h3>
+        <div><p>Dive within medical and physical limits. Report exertional chest symptoms, unexplained breathlessness, fainting or palpitations before diving. Check for constricting neck seals or hoods, which can contribute to fainting.</p><p class="citation">VC pp. 107–109, 172–173, 254 · Navy §§3-12.2–3 · CDC</p></div>
+      </article>
+      <article class="row">
+        <h3>Low blood sugar, medication effects and seasickness</h3>
+        <div><p>Eat appropriately before work. Follow any dive-medical plan for diabetes and medications. Screen for sedation from motion-sickness treatments and avoid entering if vomiting, dizzy or unable to function safely.</p><p class="citation">VC pp. 107–109, 172–173, 252 · Navy §§3-12.8–9</p></div>
+      </article>
+      <article class="row">
+        <h3>Ear canal infection or suit-related skin problems</h3>
+        <div><p>Use clean gear and the appropriate protection for the site. Dry ears after diving, decontaminate exposed equipment as planned, and get persistent ear pain, drainage or a spreading rash assessed.</p><p class="citation">VC pp. 49–54 · Navy §3-12.7, App. 2C-1(9)</p></div>
+      </article>
+      <article class="row">
+        <h3>Uncontrolled fast breathing</h3>
+        <div><p>Cold shock, fear or heavy work can trigger rapid breathing, lightheadedness and loss of control. Stop effort, signal, hold a safe reference and end the dive if breathing or control does not recover.</p><p class="citation">VC pp. 173–181, 256 · Navy §§3-5.6, 3-10.3.3</p></div>
+      </article>
+    </section>
+    <section class="topic panel" id="site-isolation-and-specialized-operations" aria-labelledby="site-isolation-and-specialized-operations-title">
+      <h2 id="site-isolation-and-specialized-operations-title">Site isolation and specialized operations</h2>
+      <p>Verify controls with the equipment owner or responsible specialist before putting divers in the water.</p>
+      <article class="row">
+        <h3>Boat traffic, props, thrusters and vessel movement</h3>
+        <div><p>Coordinate vessel control, lookout, dive signals and a protected recovery area. Verify machinery isolation where divers could reach it. Account for wash, suction, hull movement and changing clearances.</p><p class="citation">VC pp. 145–150, 215–216 · Navy App. 2C-2(1,7), App. 2D</p></div>
+      </article>
+      <article class="row">
+        <h3>Electrified water and underwater electrical tools</h3>
+        <div><p>Keep personnel out of suspected energized water. Have the source isolated and verified by qualified personnel before entry. Inspect approved electrical equipment and protection. Request a shore-based rescue where feasible.</p><p class="citation">VC pp. 260–262 · Navy App. 2C-2(3)</p></div>
+      </article>
+      <article class="row">
+        <h3>Explosions, unexploded ordnance and pressure waves</h3>
+        <div><p>Treat unexploded ordnance, underwater blasting and pressurized wreck components as specialist hazards. Keep clear, notify the appropriate authority, and suspend diving until hazards and exclusion areas are controlled.</p><p class="citation">VC pp. 211–216 · Navy §§3-12.6, 6-2.1.6, App. 2C-2(4)</p></div>
+      </article>
+      <article class="row">
+        <h3>Sonar and hazardous sound</h3>
+        <div><p>Coordinate with equipment operators. Identify active sources and verify shutdown/isolation or authorized exposure and stand-off distances for the specific sonar. Use the applicable system guidance.</p><p class="citation">Navy App. 1A, App. 2C-2(5)</p></div>
+      </article>
+      <article class="row">
+        <h3>Radiological hazards</h3>
+        <div><p>Obtain qualified radiological assessment for a suspected source. Require authorization, exposure controls, monitoring and dosimetry when indicated before entry.</p><p class="citation">Navy App. 2C-2(6)</p></div>
+      </article>
+      <article class="row">
+        <h3>Vehicles, aircraft, weapons and human remains</h3>
+        <div><p>Assess unstable vehicles, glass, wire, fuel, batteries, undeployed restraint systems and aircraft hazards. Use appropriate barriers and recovery protocols. Refer suspect munitions, hazardous components and contaminated scenes to specialists.</p><p class="citation">VC pp. 211–221 · Navy §6-2.1.3, App. 2C</p></div>
+      </article>
+      <article class="row">
+        <h3>Surface-supplied gas loss or umbilical damage</h3>
+        <div><p>Use trained tenders, protected routing, verified backup supply and diver bailout, with rehearsed loss-of-gas, communications and recovery drills. Check that machinery and obstructions cannot foul or sever the umbilical.</p><p class="citation">Navy Chs. 8, 11 and 12, App. 2C</p></div>
+      </article>
+      <article class="row">
+        <h3>Rebreather or mixed-gas system failure</h3>
+        <div><p>Scrubber failure, loop flooding and oxygen-control errors can cause CO₂ buildup, caustic exposure, hypoxia or oxygen toxicity. Require system-specific checks, gas verification, monitoring, bailout and practiced aborts.</p><p class="citation">Navy Chs. 12, 15–17</p></div>
+      </article>
+      <article class="row">
+        <h3>Deep helium, saturation and heated-suit hazards</h3>
+        <div><p>Specialist teams manage high-pressure nervous syndrome, compression joint pain, gas-switch and thermal hazards with approved mixtures, compression/decompression schedules and monitored thermal support.</p><p class="citation">Navy §§3-11.1–2, Chs. 12–13</p></div>
+      </article>
+      <article class="row">
+        <h3>Unstable platform, ladder or recovery line</h3>
+        <div><p>Secure the platform, brief entry and pickup, and keep the diver clear of ladders, hulls and loaded lines as the platform moves. Confirm a way to recover an incapacitated diver.</p><p class="citation">VC pp. 145–150, 230–234 · Navy App. 2C-1(1–3), App. 2D</p></div>
+      </article>
+      <article class="row">
+        <h3>Helicopter deployment or pickup</h3>
+        <div><p>Brief downwash, water entry, hoist and static-discharge hazards with the aircrew. Follow aircrew direction and preserve diver clearance, communications and a recovery alternative.</p><p class="citation">VC pp. 249–251</p></div>
+      </article>
+    </section>
+    <footer class="sources panel">
+      <h2>Sources</h2>
+      <p>VC refers to the Ventura County Sheriff’s Office dive team training manual (Feb. 2022), by printed page. Navy refers to the U.S. Navy Diving Manual (Rev. 7, Dec. 2016), by section or appendix. NAVSEA also lists Change A.</p>
+      <p><a href="https://vcsar4.com/wp-content/uploads/2024/03/Ventura-County-Sheriff-Dive-Team-Manual_020122.pdf">VC dive team manual</a> · <a href="https://www.navsea.navy.mil/Home/SUPSALV/00C3-Diving/Diving-Publications/lang/en/">NAVSEA diving publications</a></p>
+      <p>DAN, CDC and ADCI support selected medical and Delta P entries.</p>
+      <p><a href="https://dan.org/health-medicine/health-resources/diseases-conditions/decompression-illness-what-is-it-and-what-is-the-treatment/">DAN</a> · <a href="https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/scuba-diving-decompression-illness-and-other-dive-related-injuries.html">CDC</a> · <a href="https://www.adc-int.org/files/ADCI%20Consensus%206_3_2_6_2020.pdf#page=87">ADCI</a></p>
+      <p>For operations, use current VCSAR procedures and the approved dive plan. The Navy manual also covers equipment and missions that require separate training and authorization.</p>
+      <p class="back-top"><a href="#top">Back to top ↑</a></p>
+    </footer>
+  </main>
+  <script>
+    const search = document.querySelector('#risk-search');
+    const clearSearch = document.querySelector('#clear-search');
+    const count = document.querySelector('#result-count');
+    const empty = document.querySelector('#no-results');
+    const topics = Array.from(document.querySelectorAll('.topic'), section => ({
+      section,
+      link: document.querySelector('.jump a[href="#' + section.id + '"]'),
+      rows: Array.from(section.querySelectorAll('.row'), row => ({
+        element: row,
+        text: row.textContent.toLowerCase()
+      }))
+    }));
+
+    function filterRisks() {
+      const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let total = 0;
+      for (const { section, link, rows } of topics) {
+        let visible = 0;
+        for (const { element, text } of rows) {
+          const matches = terms.every(term => text.includes(term));
+          element.hidden = !matches;
+          if (matches) visible += 1;
+        }
+        section.hidden = link.hidden = visible === 0;
+        total += visible;
+      }
+      count.textContent = total + (total === 1 ? ' risk' : ' risks');
+      empty.hidden = total > 0;
+    }
+
+    search.addEventListener('input', filterRisks);
+    clearSearch.addEventListener('click', () => {
+      search.value = '';
+      filterRisks();
+      search.focus();
+    });
+    filterRisks();
+    document.querySelector('.search').hidden = false;
+  </script>
+</body>
+</html>
