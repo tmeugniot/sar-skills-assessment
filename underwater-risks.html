@@ -62,13 +62,15 @@
       .row, .review-item { break-inside: avoid; }
       h2 { break-after: avoid; }
     }
-  </style>
+  #siteNav{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;width:min(1080px,92%);margin:auto;padding:12px 0;font:700 17px system-ui;color:#102e41}#siteNav a{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}#siteNav i{display:inline-block;width:29px;height:21px;background:linear-gradient(37deg,#cb3735 42%,white 43% 56%,#cb3735 57%);margin:0 10px 0 0;border-radius:3px}#siteNav button{background:white;color:#075962;border:1px solid #b4ccce;font:650 15px system-ui;padding:0 13px;width:auto;min-height:44px;border-radius:10px;cursor:pointer}#siteList{position:absolute;right:0;top:calc(100% - 5px);width:min(310px,100%);max-height:72vh;overflow:auto;border-radius:12px;padding:6px;background:white;box-shadow:0 8px 30px #09263c33;font-size:15px}#siteList a{padding:4px 12px;border-radius:7px}#siteList a[aria-current],#siteNav a:hover,#siteNav button:hover{color:#075962;background:#def2ef}#siteList a[aria-current]:after{content:'✓';margin-left:auto}#siteNav a:focus-visible,:focus-visible{outline:3px solid #007a85;outline-offset:2px}html{scroll-padding-top:12px} @media(max-width:400px){#siteNav{font-size:14px}#siteNav button{font-size:14px;padding:0 8px}#siteNav i{margin-right:6px;width:24px;height:18px}}
+@media screen{body,html{background:#eef4f5;color:#102e41;font-family:system-ui,sans-serif}body{padding:0 0 36px}main,main.wrap{width:min(1080px,92%);padding:0;margin:20px auto}header,header.hero,header.masthead{box-sizing:border-box;width:min(1080px,92%);margin:auto;background:linear-gradient(110deg,#09263c 35%,#075962);border-radius:18px;padding:clamp(20px,4vw,38px);color:white}main header.hero{width:100%}header.masthead .wrap{width:100%}header h1,header.hero h1,header.masthead h1{color:white;letter-spacing:-.035em;font:750 clamp(26px,4vw,42px)/1.13 system-ui;margin:0 0 8px}header p,header.masthead p{color:#d7eded;margin:0;font-size:16px}button,select,summary,input:not([type=checkbox]):not([type=file]){min-height:44px;box-sizing:border-box}input,textarea,select{accent-color:#076663;font-size:16px;min-width:0}button{border-radius:9px;cursor:pointer}button:not(.secondary):not(.danger):not(#reset):not(#clear){background:#076663;color:white;border-color:#076663}button.secondary{background:white;color:#075962;border:1px solid #aac6cb}button.danger,button#clear,button#reset{background:#fff5f4;color:#962e36;border:1px solid #d9b5b5}button:hover{filter:brightness(.95)}.panel,.section{border-radius:15px;border-color:#d7e3e6}.item{min-height:44px;box-sizing:border-box}.footer,.foot,.foot a,.scount,.note,.hint,.muted{color:#405e6d}summary{cursor:pointer}#bar,#fill{background:#16847c}header #bar{background:#77e2cf}.siteEnd{display:flex;justify-content:space-between;width:min(1080px,92%);margin:24px auto 0}.siteEnd a{color:#076663;line-height:44px;font-weight:650}@media(max-width:650px){.toolbar button,.actions button{flex:1 1 45%;min-width:0}.toolbar,.actions{gap:8px}.panel{padding:15px}input:not([type=checkbox]),select,textarea{font-size:16px!important;max-width:100%}}}
+@media print{#siteNav,.siteEnd,.actions,.toolbar{display:none!important}.printNote{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400}textarea:has(+.printNote){display:none!important}}.printNote:empty{display:none}</style>
 </head>
 <body id="top">
-  <header class="masthead">
+  <nav id="siteNav" aria-label="Site"><a href="https://tmeugniot.github.io/sar-skills-assessment/" ><i aria-hidden="true"></i>VC SAR Diving Home</a><button type="button" aria-expanded="false" aria-controls="siteList">All tools ▾</button><div id="siteList" hidden><a href="https://tmeugniot.github.io/sar-skills-assessment/" >Home</a><a href="https://tmeugniot.github.io/sar-skills-assessment/matrix.html" >Skills Confidence Matrix</a><a href="https://tmeugniot.github.io/sar-skills-assessment/development-plan.html" >Dive Skills Checklist</a><a href="https://tmeugniot.github.io/sar-skills-assessment/underwater-risks.html" aria-current="page">Underwater Risks & Mitigations</a><a href="https://tmeugniot.github.io/scuba-dive-checklist/" >Dive Day Checklist</a><a href="https://tmeugniot.github.io/vc-sar-sonar-checklist/" >Side Scan Sonar Guide</a></div></nav><script>(()=>{const n=document.getElementById("siteNav"),b=n.querySelector("button"),l=n.querySelector("div");function show(v){b.setAttribute("aria-expanded",String(v));l.hidden=!v}b.onclick=()=>show(l.hidden);document.addEventListener("click",e=>{if(!n.contains(e.target))show(false)});n.onfocusout=e=>{if(e.relatedTarget&&!n.contains(e.relatedTarget))show(false)};n.onkeydown=e=>{if(e.key==="Escape"){show(false);b.focus()}};window.addEventListener("pageshow",()=>show(false))})()</script><header class="masthead">
     <div class="wrap">
-      <a href="./">← Home</a> &nbsp; <a href="./matrix.html">Skills Confidence Matrix</a>
-      <h1>Underwater Risks and Mitigations</h1>
+      
+      <h1>Underwater Risks & Mitigations</h1>
       <p>VC SAR diving study reference · 61 risks with mitigations and source citations</p>
     </div>
   </header>
@@ -379,9 +381,9 @@
       <p>DAN, CDC and ADCI support selected medical and Delta P entries.</p>
       <p><a href="https://dan.org/health-medicine/health-resources/diseases-conditions/decompression-illness-what-is-it-and-what-is-the-treatment/">DAN</a> · <a href="https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/scuba-diving-decompression-illness-and-other-dive-related-injuries.html">CDC</a> · <a href="https://www.adc-int.org/files/ADCI%20Consensus%206_3_2_6_2020.pdf#page=87">ADCI</a></p>
       <p>For operations, use current VCSAR procedures and the approved dive plan. The Navy manual also covers equipment and missions that require separate training and authorization.</p>
-      <p class="back-top"><a href="#top">Back to top ↑</a></p>
+      
     </footer>
-  </main>
+  </main><div class="siteEnd" role="navigation" aria-label="Page shortcuts"><a href="https://tmeugniot.github.io/sar-skills-assessment/">← Home</a><a href="#siteNav">Back to top ↑</a></div>
   <script>
     const search = document.querySelector('#risk-search');
     const clearSearch = document.querySelector('#clear-search');
